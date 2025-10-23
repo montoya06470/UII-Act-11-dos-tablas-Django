@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ proveedor.nombre }} | Proveeduría{% endblock %}
+
+{% block contenido %}
+<article class="artist-detail">
+    <div class="artist-banner">
+        {% if proveedor.imagen %}
+            <img src="{{ proveedor.imagen.url }}" alt="Foto de {{ proveedor.nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">👤</div>
+        {% endif %}
+        <div class="artist-info">
+            <h1>{{ proveedor.nombre }}</h1>
+            <h3>{{ proveedor.empresa }}</h3>
+            <p><strong>Contacto:</strong> {{ proveedor.contacto }}</p>
+            <p><strong>Teléfono:</strong> {{ proveedor.telefono }}</p>
+            <p><strong>Correo:</strong> {{ proveedor.correo }}</p>
+            <p><strong>Dirección:</strong> {{ proveedor.direccion }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_proveedor:editar_proveedor' proveedor.id_proveedor %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_proveedor:borrar_proveedor' proveedor.id_proveedor %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Productos</h2>
+        {% if proveedor.productos.all %}
+        <ul class="song-list">
+            {% for producto in proveedor.productos.all %}
+            <li>
+                <strong>{{ producto.nombre }}</strong> — {{ producto.descripcion }}  
+                <br><small>Precio: ${{ producto.precio_u }} | Stock: {{ producto.stock }} | Categoría: {{ producto.id_categoria }}</small>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este proveedor no tiene productos registrados.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

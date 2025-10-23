@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Proveedor | Proveeduría{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás segura de que quieres borrar a "{{ proveedor.nombre }}"?</h2>
+<p>Esta acción no se puede deshacer.</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar</button>
+        <a href="{% url 'app_proveedor:detalle_proveedor' proveedor.id_proveedor %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
